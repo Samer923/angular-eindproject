@@ -1,1 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; 
+}
+
+
+main {
+  flex-grow: 1; 
+  background-color: #e9edf160;
+  
+}
+
+
+nav {
+  flex-shrink: 0; 
+}
+
+footer {
+  flex-shrink: 0; 
+  background-color: #f8f9fa;
+}
