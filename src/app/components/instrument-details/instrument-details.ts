@@ -1,5 +1,3 @@
-// src/app/components/instrument-detail/instrument-detail.component.ts
-// Dit bestand is geoptimaliseerd om direct data op te halen op basis van de ID.
 
 import { Component, OnInit, inject ,ChangeDetectorRef} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';

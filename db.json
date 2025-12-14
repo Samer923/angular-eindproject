@@ -1,30 +1,6 @@
 {
   "instruments": [
     {
-      "id": "1",
-      "name": "Samer",
-      "code": "strat",
-      "price": 850,
-      "description": "De iconische Fender Stratocaster, beroemd om zijn heldere, veelzijdige klank en comfortabele 'C'-vormige hals. Perfect voor blues, rock en pop.",
-      "category": "Bass"
-    },
-    {
-      "id": "2",
-      "name": "Samer",
-      "code": "lp",
-      "price": 0.01,
-      "description": "Dat is een test",
-      "category": "Bass"
-    },
-    {
-      "id": "3",
-      "name": "Fender Jazz Bass",
-      "code": "j-bass",
-      "category": "Bass",
-      "price": 950,
-      "description": "De ultieme veelzijdige basgitaar. De slanke hals en dubbele single-coil pickups zorgen voor een brede waaier aan klanken, ideaal voor funk, R&B en rock."
-    },
-    {
       "id": "4",
       "name": "Tama Imperialstar",
       "code": "impstar",
@@ -35,34 +11,26 @@
     {
       "id": "5",
       "name": "Gretsch Catalina Club",
-      "code": "catclub",
-      "category": "Drums",
+      "code": "ca",
       "price": 750,
-      "description": "Compacte, vintage-stijl drumkit met een warme, resonerende klank. Perfect voor jazz, fusion en optredens in kleine zalen. Gemakkelijk te vervoeren."
-    },
-    {
-      "id": "6",
-      "name": "Samer hak",
-      "code": "tele",
-      "price": 780,
-      "description": "Bekend om zijn heldere, snijdende 'twang'-klank. Een werkpaard onder de gitaren, geliefd in country, blues en indie rock. Zeer responsief en robuust.",
-      "category": "Bass"
-    },
-    {
-      "id": "7",
-      "name": "Ibanez GRG121DX",
-      "code": "ibanez",
-      "category": "Bass",
-      "price": 300,
-      "description": "Een instapmodel gitaar met een snelle hals, ideaal voor metal en shredders. De dubbele humbucker configuratie levert krachtige, agressieve tonen."
+      "description": "Compacte, vintage-stijl drumkit met een warme, resonerende klank. Perfect voor jazz, fusion en optredens in kleine zalen. Gemakkelijk te vervoeren.",
+      "category": "Drums"
     },
     {
       "id": "8",
-      "name": "Ibanez GRG121DX",
-      "code": "ibanez",
-      "category": "Drums",
-      "price": 300,
-      "description": "Een beginnersset die gericht is op hardere muziekstijlen. Biedt een solide basis en goede speelbaarheid voor wie net begint met drummen."
+      "name": "Gibson",
+      "code": "lp",
+      "price": 1,
+      "description": "wqwq",
+      "category": "Bass"
+    },
+    {
+      "id": "9",
+      "name": "Test",
+      "code": "sdafdas",
+      "price": 1,
+      "description": "ss",
+      "category": "Bass"
     }
   ]
 }
