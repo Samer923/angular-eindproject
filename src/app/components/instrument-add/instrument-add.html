@@ -1,63 +1,60 @@
 <div class="add-instrument-container">
-    <h2>Nieuw Instrument Toevoegen</h2>
+    <h2>Add New Instrument</h2>
 
     <form [formGroup]="instrumentForm" (ngSubmit)="onSubmit()">
 
         <div class="form-group">
-            <label for="name">Naam Instrument:</label>
+            <label for="name">Instrument Name:</label>
             <input id="name" type="text" formControlName="name" class="form-control">
-            <div *ngIf="instrumentForm.controls['name'].invalid && (instrumentForm.controls['name'].dirty || instrumentForm.controls['name'].touched)" class="error-msg">
-                Naam is verplicht.
-            </div>
-        </div>
-        
-        <div class="form-group">
-            <label for="code">Code Instrument:</label>
-            <input id="code" type="text" formControlName="code" class="form-control">
-            <div *ngIf="instrumentForm.controls['code'].invalid && (instrumentForm.controls['code'].dirty || instrumentForm.controls['code'].touched)" class="error-msg">
-                Code is verplicht.
+            <div *ngIf="instrumentForm.controls['name'].invalid && (instrumentForm.controls['name'].dirty || instrumentForm.controls['name'].touched)"
+                class="error-msg">
+                Name is required.
             </div>
         </div>
 
         <div class="form-group">
-            <label for="price">Prijs (€):</label>
-            <input id="price" type="number" formControlName="price" class="form-control">
-             <div *ngIf="instrumentForm.controls['price'].invalid && (instrumentForm.controls['price'].dirty || instrumentForm.controls['price'].touched)" class="error-msg">
-                Prijs is verplicht en moet groter zijn dan 0.
+            <label for="code">Instrument Code:</label>
+            <input id="code" type="text" formControlName="code" class="form-control">
+            <div *ngIf="instrumentForm.controls['code'].invalid && (instrumentForm.controls['code'].dirty || instrumentForm.controls['code'].touched)"
+                class="error-msg">
+                Code is required.
             </div>
         </div>
-        
+
         <div class="form-group">
-            <label for="category">Categorie:</label>
+            <label for="price">Price (€):</label>
+            <input id="price" type="number" formControlName="price" class="form-control">
+            <div *ngIf="instrumentForm.controls['price'].invalid && (instrumentForm.controls['price'].dirty || instrumentForm.controls['price'].touched)"
+                class="error-msg">
+                Price is required and must be greater than 0.
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category:</label>
             <select id="category" formControlName="category" class="form-control">
-                <option 
-                    *ngFor="let option of categoryOptions" 
-                    [value]="option"
-                >
+                <option *ngFor="let option of categoryOptions" [value]="option">
                     {{ option }}
                 </option>
             </select>
         </div>
-        
+
         <div class="form-group">
-            <label for="description">Beschrijving:</label>
+            <label for="description">Description:</label>
             <textarea id="description" formControlName="description" class="form-control"></textarea>
-            <div *ngIf="instrumentForm.controls['description'].invalid && (instrumentForm.controls['description'].dirty || instrumentForm.controls['description'].touched)" class="error-msg">
-                Beschrijving is verplicht.
+            <div *ngIf="instrumentForm.controls['description'].invalid && (instrumentForm.controls['description'].dirty || instrumentForm.controls['description'].touched)"
+                class="error-msg">
+                Description is required.
             </div>
         </div>
 
-        <button 
-            type="submit" 
-            class="btn btn-primary submit-btn"
-            [disabled]="instrumentForm.invalid || isSubmitting"
-        >
-            <span *ngIf="!isSubmitting">Instrument Opslaan</span>
-            <span *ngIf="isSubmitting">Bezig met Opslaan...</span>
+        <button type="submit" class="btn btn-primary submit-btn" [disabled]="instrumentForm.invalid || isSubmitting">
+            <span *ngIf="!isSubmitting">Save Instrument</span>
+            <span *ngIf="isSubmitting">Saving...</span>
         </button>
 
-        <button type="button" routerLink="/catalogus" class="btn btn-secondary">
-            Annuleren
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">
+            Cancel
         </button>
 
     </form>

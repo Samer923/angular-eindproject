@@ -68,6 +68,11 @@ export class InstrumentEditComponent implements OnInit {
 
     this.instrumentForm.controls['category'].disable();
   }
+                   onCancel(): void {
+                this.router.navigate(['/instruments']);
+                this.cdr.detectChanges();
+        }
+
 
 
   onSubmit(): void {
@@ -82,7 +87,7 @@ export class InstrumentEditComponent implements OnInit {
         next: () => {
           this.loading = false;
 
-          this.router.navigate(['/details']);
+          this.router.navigate(['/instruments']);
           this.cdr.detectChanges();
         },
         error: (err) => {
@@ -93,6 +98,7 @@ export class InstrumentEditComponent implements OnInit {
         }
       });
     }
+    
   }
 
 

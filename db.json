@@ -2,16 +2,16 @@
   "instruments": [
     {
       "id": "4",
-      "name": "Tama Imperialstar",
+      "name": "Tama",
       "code": "impstar",
-      "category": "Drums",
       "price": 600,
-      "description": "Een complete drumset voor beginners en gevorderden. Biedt de duurzaamheid en kwaliteit van Tama tegen een betaalbare prijs. Inclusief hardware en bekkens."
+      "description": "Een complete drumset voor beginners en gevorderden. Biedt de duurzaamheid en kwaliteit van Tama tegen een betaalbare prijs. Inclusief hardware en bekkens.",
+      "category": "Drums"
     },
     {
       "id": "5",
       "name": "Gretsch Catalina Club",
-      "code": "ca",
+      "code": "Sa",
       "price": 750,
       "description": "Compacte, vintage-stijl drumkit met een warme, resonerende klank. Perfect voor jazz, fusion en optredens in kleine zalen. Gemakkelijk te vervoeren.",
       "category": "Drums"
@@ -28,9 +28,41 @@
       "id": "9",
       "name": "Test",
       "code": "sdafdas",
-      "price": 1,
+      "price": 1000,
       "description": "ss",
       "category": "Bass"
+    },
+    {
+      "id": "10",
+      "name": "Examen",
+      "code": "Web",
+      "price": 21,
+      "description": "Die is laatse test",
+      "category": "Drums"
+    },
+    {
+      "id": "11",
+      "name": "EE",
+      "code": "EE",
+      "price": 2,
+      "category": "Bass",
+      "description": "SS"
+    },
+    {
+      "id": "12",
+      "name": "s",
+      "code": "s",
+      "price": 1,
+      "description": "ss",
+      "category": "Drums"
+    },
+    {
+      "id": "13",
+      "name": "S",
+      "code": "S",
+      "price": 1,
+      "category": "Bass",
+      "description": "S"
     }
   ]
 }

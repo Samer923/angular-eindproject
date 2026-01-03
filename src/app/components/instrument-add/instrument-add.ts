@@ -75,7 +75,7 @@ export class InstrumentAddComponent implements OnInit {
             )
             .subscribe({
                 next: (addedInstrument) => {
-                    console.log('Instrument succesvol toegevoegd met ID:', addedInstrument.id);
+                    
 
 
                     this.router.navigate(['/instruments']);
@@ -89,6 +89,10 @@ export class InstrumentAddComponent implements OnInit {
                     this.isSubmitting = false;
                     this.cdr.detectChanges();
                 }
-            });
+            });}
+                 onCancel(): void {
+                this.router.navigate(['/instruments']);
+                this.cdr.detectChanges();
+        }
+            
     }
-}

@@ -1,59 +1,60 @@
 <div class="container my-5">
 
-
     @if (loading) {
-        <div class="text-center py-5">
-            <div class="spinner-border text-primary" role="status">
-                <span class="visually-hidden">Details aan het laden...</span>
-            </div>
-            <p class="mt-2">Details aan het laden...</p>
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading details...</span>
         </div>
+        <p class="mt-2">Loading details...</p>
+    </div>
     } @else if (errorMessage) {
-        <div class="alert alert-danger" role="alert">
-            <h4>Fout bij het laden</h4>
-            <p>{{ errorMessage }}</p>
-            <p class="mb-0">Controleer of de JSON-server draait of dat de ID geldig is.</p>
-        </div>
+    <div class="alert alert-danger" role="alert">
+        <h4>Error while loading</h4>
+        <p>{{ errorMessage }}</p>
+        <p class="mb-0">Check if the JSON server is running or if the ID is valid.</p>
+    </div>
     } @else if (instrument) {
-        <div class="card shadow-lg border-0">
-            <div class="card-body p-4 p-md-5">
-                
-                <div class="row">
-                    <div class="col-md-4 text-center">
-                        <img [src]="'/fotos/' + instrument.category + '.jpg'" 
-                             [alt]="'Afbeelding van ' + instrument.name" 
-                             class="img-fluid rounded-3 mb-4 shadow-sm" 
-                             style="max-height: 250px; object-fit: contain;">
-                        
-                        <h2 class="text-primary fw-bold display-5 mb-4">
-                            {{ instrument.price | currency:'EUR':'symbol':'1.2-2' }}
-                        </h2>
-                    </div>
+    <div class="card shadow-lg border-0">
+        <div class="card-body p-4 p-md-5">
 
-                    <div class="col-md-8">
-                        <h1 class="card-title display-4 fw-bold mb-3">{{ instrument.name }}</h1>
-                        <hr>
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    <img [src]="'/fotos/' + instrument.category + '.jpg'" [alt]="'Image of ' + instrument.name"
+                        class="img-fluid rounded-3 mb-4 shadow-sm" style="max-height: 250px; object-fit: contain;">
 
-                        <dl class="row mt-4">
-                            <dt class="col-sm-4 text-muted">Categorie</dt>
-                            <dd class="col-sm-8">{{ instrument.category }}</dd>
+                    <h2 class="text-primary fw-bold display-5 mb-4">
+                        {{ instrument.price | currency:'EUR':'symbol':'1.2-2' }}
+                    </h2>
+                </div>
 
-                            <dt class="col-sm-4 text-muted">Product Code</dt>
-                            <dd class="col-sm-8 text-uppercase">{{ instrument.code }}</dd>
+                <div class="col-md-8">
+                    <h1 class="card-title display-4 fw-bold mb-3">{{ instrument.name }}</h1>
+                    <hr>
 
-                            <dt class="col-sm-4 text-muted">Interne ID</dt>
-                            <dd class="col-sm-8">{{ instrument.id }}</dd>
-                        </dl>
-                        
-                        <h3 class="mt-4 border-top pt-3">Product Informatie</h3>
-                        <p class="text-secondary">
-                            {{ instrument.description }} 
-                        </p>
+                    <dl class="row mt-4">
+                        <dt class="col-sm-4 text-muted">Category</dt>
+                        <dd class="col-sm-8">{{ instrument.category }}</dd>
 
+                        <dt class="col-sm-4 text-muted">Product Code</dt>
+                        <dd class="col-sm-8 text-uppercase">{{ instrument.code }}</dd>
 
-                    </div>
+                        <dt class="col-sm-4 text-muted">Internal ID</dt>
+                        <dd class="col-sm-8">{{ instrument.id }}</dd>
+                    </dl>
+
+                    <h3 class="mt-4 border-top pt-3">Product Information</h3>
+                    <p class="text-secondary">
+                        {{ instrument.description }}
+                    </p>
+
+                </div>
+                <div class="d-flex justify-content-end">
+                    <button type="button" class="btn btn-secondary btn-lg" (click)="backToHomeScreen()">
+                        Back
+                    </button>
                 </div>
             </div>
         </div>
+    </div>
     }
 </div>

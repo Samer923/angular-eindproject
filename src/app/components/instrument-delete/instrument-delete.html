@@ -2,25 +2,25 @@
     <div class="card shadow-lg border-0 bg-danger-subtle">
         <div class="card-body p-4 p-md-5">
 
-            <h1 class="card-title display-4 fw-bold mb-3 text-danger">Instrument Verwijderen</h1>
+            <h1 class="card-title display-4 fw-bold mb-3 text-danger">Delete Instrument</h1>
 
             <hr class="border-danger">
 
             @if (loading) {
             <div class="text-center py-5">
                 <div class="spinner-border text-danger" role="status">
-                    <span class="visually-hidden">Details aan het laden...</span>
+                    <span class="visually-hidden">Loading details...</span>
                 </div>
-                <p class="mt-2 text-danger">Gegevens aan het laden...</p>
+                <p class="mt-2 text-danger">Loading data...</p>
             </div>
             } @else if (errorMessage) {
             <div class="alert alert-danger" role="alert">
-                <h4>Fout opgetreden</h4>
+                <h4>An error occurred</h4>
                 <p>{{ errorMessage }}</p>
             </div>
             } @else {
             <p class="lead">
-                Weet u zeker dat u het volgende instrument permanent wilt verwijderen?
+                Are you sure you want to permanently delete the following instrument?
             </p>
 
             <h2 class="text-danger my-4">{{ instrumentName }} (ID: {{ currentInstrumentId }})</h2>
@@ -28,10 +28,10 @@
             <div class="d-flex justify-content-start gap-3 mt-4">
 
                 <button type="button" class="btn btn-danger btn-lg" (click)="onDeleteConfirmed()">
-                    Ja, definitief verwijderen
+                    Yes, delete permanently
                 </button>
                 <button type="button" class="btn btn-secondary btn-lg" (click)="onCancel()">
-                    Annuleren
+                    Cancel
                 </button>
             </div>
             }

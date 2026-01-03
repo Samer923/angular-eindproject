@@ -1,5 +1,5 @@
 
-import { Component, OnInit, inject ,ChangeDetectorRef} from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { InstrumentService } from '../../services/instrument.services';
 import { Instrument } from '../../models/instrument.model';
@@ -14,20 +14,28 @@ import { CommonModule, CurrencyPipe } from '@angular/common';
 })
 export class InstrumentDetailComponent implements OnInit {
 
-  private route = inject(ActivatedRoute); 
+  private route = inject(ActivatedRoute);
   private instrumentService = inject(InstrumentService);
-  private cdr = inject(ChangeDetectorRef); 
+  private cdr = inject(ChangeDetectorRef);
 
+
+  constructor(
+
+    private router: Router,
+
+
+
+  ) { }
   instrument: Instrument | undefined;
   loading = true;
   errorMessage: string | null = null;
-  
+
   ngOnInit(): void {
 
     const idParam = this.route.snapshot.paramMap.get('id');
-    const instrumentId = idParam ? +idParam : 0; 
-    
- 
+    const instrumentId = idParam ? +idParam : 0;
+
+
 
     this.instrumentService.getInstrumentById(instrumentId).subscribe({
       next: (data) => {
@@ -35,9 +43,9 @@ export class InstrumentDetailComponent implements OnInit {
         this.loading = false;
 
         if (!this.instrument) {
-            this.errorMessage = `Instrument met ID ${instrumentId} is niet gevonden.`;
+          this.errorMessage = `Instrument met ID ${instrumentId} is niet gevonden.`;
         }
-        
+
         this.cdr.detectChanges();
       },
       error: (err) => {
@@ -48,5 +56,9 @@ export class InstrumentDetailComponent implements OnInit {
         this.cdr.detectChanges();
       }
     });
+  }
+  backToHomeScreen(): void {
+    this.router.navigate(['/instruments']);
+    this.cdr.detectChanges();
   }
 }

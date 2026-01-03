@@ -27,17 +27,17 @@ export class InstrumentService {
   }
 
 
-  updateInstrument(instrument: Instrument): Observable<Instrument> { 
+  updateInstrument(instrument: Instrument): Observable<Instrument> {
     return this.http.put<Instrument>(`${this.apiUrl}/${instrument.id}`, instrument)
   }
 
   deleteInstrument(id: number): Observable<void> {
-    // De DELETE-request retourneert meestal geen body, dus gebruiken we <void>
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
-  }
+    // De DELETE-request retourneert meestal geen body, dus gebruiken we <void>
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
   addInstrument(instrument: Instrument): Observable<Instrument> {
     return this.http.post<Instrument>(this.apiUrl, instrument);
   }
-  
+
 
 }

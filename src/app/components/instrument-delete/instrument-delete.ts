@@ -82,7 +82,7 @@ export class InstrumentDeleteComponent implements OnInit {
                         )
                         .subscribe(() => {
 
-                               
+
 
                                 this.router.navigate(['/instruments']);
                                 this.cdr.detectChanges();
@@ -91,7 +91,7 @@ export class InstrumentDeleteComponent implements OnInit {
         }
 
         onCancel(): void {
-                this.router.navigate(['/details', this.currentInstrumentId]);
+                this.router.navigate(['/instruments']);
                 this.cdr.detectChanges();
         }
 }

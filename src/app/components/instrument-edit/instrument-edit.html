@@ -1,22 +1,21 @@
 <div class="container my-5">
 
-
     <div class="card shadow-lg border-0">
         <div class="card-body p-4 p-md-5">
 
-            <h1 class="card-title display-4 fw-bold mb-3">Instrument Bewerken (ID: {{ currentInstrumentId }})</h1>
+            <h1 class="card-title display-4 fw-bold mb-3">Edit Instrument (ID: {{ currentInstrumentId }})</h1>
             <hr>
 
             @if (loading) {
             <div class="text-center py-5">
                 <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Details aan het laden...</span>
+                    <span class="visually-hidden">Loading details...</span>
                 </div>
-                <p class="mt-2">Gegevens aan het laden...</p>
+                <p class="mt-2">Loading data...</p>
             </div>
             } @else if (errorMessage) {
             <div class="alert alert-danger" role="alert">
-                <h4>Fout opgetreden</h4>
+                <h4>An error occurred</h4>
                 <p>{{ errorMessage }}</p>
             </div>
             } @else if (instrumentForm) {
@@ -24,10 +23,10 @@
             <form [formGroup]="instrumentForm" (ngSubmit)="onSubmit()">
 
                 <div class="mb-3">
-                    <label for="name" class="form-label">Naam Instrument</label>
+                    <label for="name" class="form-label">Instrument Name</label>
                     <input id="name" type="text" formControlName="name" class="form-control">
                     @if (instrumentForm.controls['name'].invalid && instrumentForm.controls['name'].touched) {
-                    <div class="text-danger">Naam is verplicht.</div>
+                    <div class="text-danger">Name is required.</div>
                     }
                 </div>
 
@@ -35,19 +34,20 @@
                     <label for="code" class="form-label">Product Code</label>
                     <input id="code" type="text" formControlName="code" class="form-control">
                     @if (instrumentForm.controls['code'].invalid && instrumentForm.controls['code'].touched) {
-                    <div class="text-danger">Code is verplicht.</div>
+                    <div class="text-danger">Code is required.</div>
                     }
                 </div>
 
                 <div class="mb-3">
-                    <label for="price" class="form-label">Prijs (€)</label>
+                    <label for="price" class="form-label">Price (€)</label>
                     <input id="price" type="number" formControlName="price" class="form-control" step="0.01">
                     @if (instrumentForm.controls['price'].invalid && instrumentForm.controls['price'].touched) {
-                    <div class="text-danger">Geldige prijs is verplicht.</div>
+                    <div class="text-danger">Valid price is required.</div>
                     }
                 </div>
+
                 <div class="mb-3">
-                    <label for="category" class="form-label">Categorie</label>
+                    <label for="category" class="form-label">Category</label>
                     <select id="category" formControlName="category" class="form-select">
                         @for (cat of categories; track cat) {
                         <option [value]="cat">{{ cat }}</option>
@@ -56,16 +56,21 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="description" class="form-label">Beschrijving</label>
+                    <label for="description" class="form-label">Description</label>
                     <textarea id="description" formControlName="description" class="form-control" rows="3"></textarea>
                 </div>
                 <hr>
                 <div class="d-flex justify-content-end">
-                    <button type="submit" class="btn btn-warning btn-lg" [disabled]="instrumentForm.invalid || loading">
-                        Wijzigingen Opslaan
+                    <button type="button" class="btn btn-secondary" (click)="onCancel()">
+                        Cancel
                     </button>
+                    <button type="submit" class="btn btn-warning btn-lg" [disabled]="instrumentForm.invalid || loading">
+                        Save Changes
+                    </button>
+
                 </div>
             </form>
             }
         </div>
     </div>
+</div>
