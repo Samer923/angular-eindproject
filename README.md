@@ -1,59 +1,45 @@
-# MyApp
+# Instrumentencatalogus (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.2.
+Webapplicatie om een catalogus van muziekinstrumenten te beheren. Eindproject voor het vak Web Front-end Frameworks aan UCLL.
 
-## Development server
+## Functies
 
-To start a local development server, run:
+- Catalogus met alle instrumenten, met zoeken en filteren
+- Detailpagina per instrument
+- Instrument toevoegen en bewerken met reactieve formulieren en validatie
+- Instrument verwijderen met bevestiging
+- Over-ons-pagina
 
-```bash
-ng serve
+## Technologie
+
+| Onderdeel | Gebruikt |
+|---|---|
+| Framework | Angular 21 met standalone components en routing |
+| Formulieren | Reactive Forms met validatie |
+| Data | HttpClient met een REST-API (json-server op `db.json`) |
+| Styling | Bootstrap |
+| Rendering | Angular SSR |
+
+## Structuur
+
+```
+src/app/
+├── components/   catalog, instrument-details, instrument-add, instrument-edit, instrument-delete, about-us
+├── models/       Instrument-model
+└── services/     InstrumentService (CRUD via HttpClient)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Starten
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+npm install
+npx json-server db.json --port 3000
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open daarna een tweede terminal:
 
-```bash
-ng generate --help
+```
+npm start
 ```
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+De app draait op http://localhost:4200.
